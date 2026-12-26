@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🎼 세상에 없는 악보 — 1초 자동 작곡 · 오선지 악보 스튜디오 | 다온소프트</title>
+<meta name="description" content="세상에 없는 악보 (Unheard Score) — 1초 자동 작곡으로 세상에 없던 멜로디·화성·가사를 만들고, 오선지 위에 직접 음표를 찍고 피아노 건반으로 연주하세요. Web Audio 합성 악기 5종 · 카라오케 가사 싱크 · A4 PDF 악보 · MIDI 다운로드. 100% 무료 · 가입 없음.">
+<meta name="theme-color" content="#100d0b">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="세상에 없는 악보">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DAONSOFT">
+<meta property="og:title" content="🎼 세상에 없는 악보 — 1초 자동 작곡 · 오선지 악보 스튜디오">
+<meta property="og:description" content="1초 자동 작곡 · 직접 음표 찍기 · 세상에 없는 가사 · Web Audio 악기 5종 · A4 PDF · MIDI">
+<meta property="og:url" content="https://kiyoung762-design.github.io/unheard-score/">
+<meta property="og:image" content="https://kiyoung762-design.github.io/unheard-score/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🎼 세상에 없는 악보 — 1초 자동 작곡 · 오선지 악보 스튜디오">
+<meta name="twitter:description" content="1초 자동 작곡 · 직접 음표 찍기 · 세상에 없는 가사 · A4 PDF · MIDI">
+<meta name="twitter:image" content="https://kiyoung762-design.github.io/unheard-score/og-cover.jpg">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap">
+<link rel="stylesheet" href="./css/app.css?v=1">
+</head>
+<body>
+
+<!-- ░░░░░░ 풀블리드 표지 (콘서트홀) ░░░░░░ -->
+<div class="cover" id="cover" role="dialog" aria-modal="true" aria-labelledby="coverTitle">
+  <div class="cover-hall" aria-hidden="true">
+    <div class="hall-dome"></div>
+    <div class="hall-spot s1"></div>
+    <div class="hall-spot s2"></div>
+    <div class="hall-spot s3"></div>
+    <div class="hall-curtain l"></div>
+    <div class="hall-curtain r"></div>
+    <div class="hall-floor"></div>
+    <svg class="hall-staff" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true">
+      <g stroke="rgba(232,196,120,.55)" stroke-width="1" fill="none">
+        <path d="M-20 60 C 90 40, 140 92, 220 74 S 340 44, 420 62"/>
+        <path d="M-20 76 C 90 56, 140 108, 220 90 S 340 60, 420 78"/>
+        <path d="M-20 92 C 90 72, 140 124, 220 106 S 340 76, 420 94"/>
+        <path d="M-20 108 C 90 88, 140 140, 220 122 S 340 92, 420 110"/>
+        <path d="M-20 124 C 90 104, 140 156, 220 138 S 340 108, 420 126"/>
+      </g>
+      <g fill="#f1d48a">
+        <ellipse cx="86" cy="70" rx="7" ry="5" transform="rotate(-22 86 70)"/>
+        <rect x="92" y="36" width="2.4" height="34" fill="#f1d48a"/>
+        <ellipse cx="152" cy="96" rx="7" ry="5" transform="rotate(-22 152 96)"/>
+        <rect x="158" y="62" width="2.4" height="34" fill="#f1d48a"/>
+        <path d="M158 62 q 11 5 12 14" stroke="#f1d48a" stroke-width="2.4" fill="none"/>
+        <ellipse cx="262" cy="80" rx="7" ry="5" transform="rotate(-22 262 80)" opacity=".8"/>
+        <rect x="268" y="46" width="2.4" height="34" fill="#f1d48a" opacity=".8"/>
+        <ellipse cx="328" cy="100" rx="7" ry="5" transform="rotate(-22 328 100)" opacity=".55"/>
+        <rect x="334" y="66" width="2.4" height="34" fill="#f1d48a" opacity=".55"/>
+        <ellipse cx="210" cy="140" rx="6" ry="4.4" transform="rotate(-22 210 140)" opacity=".45"/>
+        <rect x="215" y="112" width="2" height="28" fill="#f1d48a" opacity=".45"/>
+      </g>
+    </svg>
+    <div class="hall-dust"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="cover-inner">
+    <p class="cover-eyebrow"><span aria-hidden="true">✦</span><span data-i18n="cover.eyebrow">작곡가의 살롱</span><span aria-hidden="true">✦</span></p>
+    <h1 class="cover-title" id="coverTitle"><span data-i18n="brand.pre">세상에 없는</span><em data-i18n="brand.em">악보</em></h1>
+    <div class="cover-rule" aria-hidden="true"><span></span><b>❦</b><span></span></div>
+    <p class="cover-sub" data-i18n="cover.sub">1초 자동 작곡 · 직접 음표 찍기 · 세상에 없는 가사</p>
+    <div class="cover-chips" aria-hidden="true">
+      <span data-i18n="cover.c1">✨ 1초 자동 작곡</span>
+      <span data-i18n="cover.c2">🎼 오선지 직접 편집</span>
+      <span data-i18n="cover.c3">🎤 세상에 없는 가사</span>
+      <span data-i18n="cover.c4">📄 A4 PDF · MIDI</span>
+    </div>
+  </div>
+  <div class="cover-foot">
+    <button type="button" id="coverStart" class="cover-start"><span aria-hidden="true">▸</span><span data-i18n="cover.start">시작하기</span></button>
+    <p class="cover-note" data-i18n="cover.note">100% 무료 · 가입 없음 · 곡은 이 브라우저에만 저장돼요</p>
+  </div>
+</div>
+
+<!-- ░░░░░░ 앱 ░░░░░░ -->
+<div class="app" id="app" aria-hidden="true">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-ic" aria-hidden="true">🎼</span>
+      <span class="brand-name"><span data-i18n="brand.pre">세상에 없는</span><em data-i18n="brand.em">악보</em></span>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="coverBtn" class="pill-btn" data-i18n-aria="cover.reopen" aria-label="표지 다시 보기"><span aria-hidden="true">❖</span></button>
+      <button type="button" id="langBtn" class="pill-btn lang-btn" aria-label="Language" title="Language">KO</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="메뉴">
+    <button type="button" class="tab is-active" data-tab="compose" role="tab" aria-selected="true"><span class="tab-ic" aria-hidden="true">✦</span><span class="tab-lb" data-i18n="tab.compose">작곡</span></button>
+    <button type="button" class="tab" data-tab="editor" role="tab" aria-selected="false"><span class="tab-ic" aria-hidden="true">✎</span><span class="tab-lb" data-i18n="tab.editor">악보 편집</span></button>
+    <button type="button" class="tab" data-tab="library" role="tab" aria-selected="false"><span class="tab-ic" aria-hidden="true">♫</span><span class="tab-lb" data-i18n="tab.library">내 악보함</span></button>
+  </nav>
+
+  <main class="main" id="main">
+
+    <!-- ════ 작곡 패널 ════ -->
+    <section class="panel" id="panel-compose" data-panel="compose" role="tabpanel">
+      <div class="card compose-card">
+        <div class="card-head">
+          <span class="card-ico" aria-hidden="true">✦</span>
+          <h2 data-i18n="form.section">곡 만들기</h2>
+          <span class="seed-badge" id="seedBadge">#000000</span>
+        </div>
+        <label class="field">
+          <span class="field-label" data-i18n="form.title">제목</span>
+          <input id="titleInput" class="text-input title-input" type="text" maxlength="40" placeholder="예) 새벽 5시의 골목" data-i18n-ph="form.titlePh" autocomplete="off">
+        </label>
+        <div class="field">
+          <span class="field-label" data-i18n="form.genre">장르</span>
+          <div class="chips" id="genreChips" role="radiogroup"></div>
+        </div>
+        <div class="field">
+          <span class="field-label" data-i18n="form.mood">감정 · 분위기</span>
+          <div class="chips" id="moodChips" role="radiogroup"></div>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <span class="field-label" data-i18n="form.key">조성</span>
+            <div class="seg-row">
+              <div class="seg" id="modeSeg">
+                <button type="button" data-mode="major" class="is-active" data-i18n="form.modeMajor">장조</button>
+                <button type="button" data-mode="minor" data-i18n="form.modeMinor">단조</button>
+              </div>
+              <select id="keySelect" class="select" aria-label="Key"></select>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label" data-i18n="form.meter">박자</span>
+            <div class="seg" id="meterSeg">
+              <button type="button" data-meter="4/4" class="is-active">4/4</button>
+              <button type="button" data-meter="3/4">3/4</button>
+              <button type="button" data-meter="6/8">6/8</button>
+            </div>
+          </div>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <span class="field-label" data-i18n="form.bpm">템포</span>
+            <div class="bpm-row">
+              <button type="button" id="bpmDown" class="step-btn" aria-label="BPM −">−</button>
+              <input id="bpmInput" class="bpm-input" type="number" min="40" max="208" value="78" inputmode="numeric">
+              <button type="button" id="bpmUp" class="step-btn" aria-label="BPM +">+</button>
+              <span class="unit">BPM</span>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label" data-i18n="form.bars">길이<span class="unit"> (마디)</span></span>
+            <div class="seg" id="barsSeg">
+              <button type="button" data-bars="8">8</button>
+              <button type="button" data-bars="16" class="is-active">16</button>
+              <button type="button" data-bars="24">24</button>
+              <button type="button" data-bars="32">32</button>
+            </div>
+          </div>
+        </div>
+        <div class="compose-actions">
+          <button type="button" id="autoBtn" class="btn btn-gold btn-xl"><span aria-hidden="true">✨</span><span data-i18n="form.auto">1초 자동 작곡</span></button>
+          <button type="button" id="againBtn" class="btn btn-ghost"><span data-i18n="form.again">🎲 다른 버전 생성</span></button>
+        </div>
+        <div class="meta-strip" id="metaStrip" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ════ 편집 패널 ════ -->
+    <section class="panel" id="panel-editor" data-panel="editor" role="tabpanel" hidden>
+      <div class="card editor-card">
+        <div class="card-head">
+          <span class="card-ico" aria-hidden="true">✎</span>
+          <h2 data-i18n="editor.section">직접 찍는 악보</h2>
+        </div>
+        <div class="palette" id="palette" role="group" aria-label="음표 값"></div>
+        <div class="editor-row">
+          <button type="button" id="inputModeBtn" class="toggle" aria-pressed="false"><span aria-hidden="true">🎹</span><span data-i18n="editor.inputMode">건반 입력 모드</span></button>
+          <button type="button" id="undoBtn" class="btn btn-ghost btn-small"><span data-i18n="editor.undo">↩ 실행 취소</span></button>
+        </div>
+        <div class="editor-row">
+          <div class="stepper">
+            <span class="stepper-lb" data-i18n="editor.transpose">조옮김</span>
+            <button type="button" id="trDown" class="step-btn" aria-label="Transpose down">−</button>
+            <span id="trVal" class="stepper-val">0</span>
+            <button type="button" id="trUp" class="step-btn" aria-label="Transpose up">+</button>
+            <em class="unit" data-i18n="editor.semi">반음</em>
+          </div>
+          <button type="button" id="addBarBtn" class="btn btn-ghost btn-small" data-i18n="editor.addBar">+ 마디 추가</button>
+          <button type="button" id="delBarBtn" class="btn btn-ghost btn-small" data-i18n="editor.delBar">− 마디 삭제</button>
+        </div>
+        <div class="editor-cursor" id="cursorInfo"></div>
+        <div class="inspector" id="inspector">
+          <p class="insp-empty" id="inspEmpty" data-i18n="editor.noSel">오선지나 가사를 탭해 음표를 골라 보세요</p>
+          <div class="insp-body" id="inspBody" hidden>
+            <div class="insp-top">
+              <b id="inspName">E5</b>
+              <span id="inspMeta" class="insp-meta"></span>
+            </div>
+            <label class="insp-lyric">
+              <span data-i18n="editor.lyric">가사</span>
+              <input id="inspLyric" type="text" maxlength="16" placeholder="이 음표의 가사" data-i18n-ph="editor.lyricPh" autocomplete="off">
+            </label>
+            <div class="insp-btns">
+              <button type="button" id="inspPitchUp" data-i18n="editor.pitchUp">반음 ↑</button>
+              <button type="button" id="inspPitchDown" data-i18n="editor.pitchDown">반음 ↓</button>
+              <button type="button" id="inspLeft" data-i18n="editor.moveLeft">◀ 앞으로</button>
+              <button type="button" id="inspRight" data-i18n="editor.moveRight">뒤로 ▶</button>
+              <button type="button" id="inspToRest" data-i18n="editor.toRest">쉼표로</button>
+              <button type="button" id="inspDelete" class="danger" data-i18n="editor.delete">삭제</button>
+            </div>
+          </div>
+        </div>
+        <p class="hint" data-i18n="editor.hint">오선지를 탭하면 음표가 찍히고, 음표를 끌면 옮겨져요. 가사를 탭하면 바로 고칠 수 있어요.</p>
+      </div>
+    </section>
+
+    <!-- ════ 내 악보함 패널 ════ -->
+    <section class="panel" id="panel-library" data-panel="library" role="tabpanel" hidden>
+      <div class="card library-card">
+        <div class="card-head">
+          <span class="card-ico" aria-hidden="true">♫</span>
+          <h2 data-i18n="library.section">내 악보함</h2>
+          <span class="lib-count" id="libCount"></span>
+        </div>
+        <div id="libraryList" class="lib-list"></div>
+      </div>
+    </section>
+
+    <!-- ════ 무대 (작곡·편집 공통) ════ -->
+    <section class="stage" id="stage">
+
+      <div class="card transport">
+        <div class="inst-row" id="instRow" role="radiogroup" aria-label="악기"></div>
+        <div class="transport-main">
+          <button type="button" id="playBtn" class="btn btn-gold play-btn"><span id="playIcon" aria-hidden="true">▶</span><span id="playLbl" data-i18n="btn.play">재생</span></button>
+          <button type="button" id="stopBtn" class="btn btn-ghost icon-btn" aria-label="정지" data-i18n-aria="btn.stop">⏹</button>
+          <div class="tempo-live">
+            <span class="tempo-lb">♩</span>
+            <input id="tempoSlider" type="range" min="40" max="200" step="1" value="78" aria-label="BPM">
+            <span id="tempoLive" class="tempo-num">78</span>
+          </div>
+        </div>
+        <div class="opt-row">
+          <button type="button" class="chip-toggle" id="optMetro" aria-pressed="false"><span aria-hidden="true">🥁</span><span data-i18n="opt.metronome">메트로놈</span></button>
+          <button type="button" class="chip-toggle is-on" id="optAccomp" aria-pressed="true"><span aria-hidden="true">🎹</span><span data-i18n="opt.accomp">코드 반주</span></button>
+          <button type="button" class="chip-toggle" id="optLoop" aria-pressed="false"><span aria-hidden="true">🔁</span><span data-i18n="opt.loop">반복</span></button>
+          <button type="button" class="chip-toggle" id="optTts" aria-pressed="false"><span aria-hidden="true">🎤</span><span data-i18n="opt.tts">가이드 리딩</span></button>
+        </div>
+      </div>
+
+      <div class="card lyric-card">
+        <div class="lyric-head">
+          <h3><span aria-hidden="true">🎤</span> <span data-i18n="lyric.section">세상에 없는 가사</span></h3>
+          <button type="button" id="rewriteBtn" class="btn btn-small btn-ink"><span aria-hidden="true">🔄</span> <span data-i18n="act.rewrite">가사만 새로 쓰기</span></button>
+        </div>
+        <div class="lyric-opts">
+          <div class="seg seg-sm" id="lyricLangSeg" aria-label="Lyric language">
+            <button type="button" data-ll="ko" class="is-active">한국어</button>
+            <button type="button" data-ll="en">EN</button>
+            <button type="button" data-ll="ja">日本語</button>
+          </div>
+          <select id="lyricStyleSel" class="select select-sm" aria-label="Lyric style"></select>
+          <button type="button" id="lyricsToggle" class="chip-toggle is-on" aria-pressed="true"><span aria-hidden="true">👁</span><span data-i18n="act.lyrics">가사 표시</span></button>
+        </div>
+        <div class="lyric-now" id="lyricNow" aria-live="polite"><span class="lyric-now-lb">♪</span><span id="lyricNowTxt">—</span></div>
+      </div>
+
+      <div class="sheet" id="sheet">
+        <div class="sheet-head">
+          <div class="sheet-title-wrap">
+            <h2 class="sheet-title" id="sheetTitle">—</h2>
+            <p class="sheet-sub" id="sheetSub"></p>
+          </div>
+          <div class="sheet-tempo">
+            <span class="tempo-mark">♩ = <b id="sheetBpm">78</b></span>
+            <span class="sheet-key" id="sheetKey">C Major</span>
+          </div>
+        </div>
+        <div class="sheet-rule" aria-hidden="true"></div>
+        <div class="sheet-scroll" id="scoreWrap">
+          <div id="scoreSvg" class="score-host" aria-live="off"></div>
+          <input id="inlineLyric" class="inline-lyric" type="text" maxlength="16" hidden autocomplete="off" aria-label="가사 수정">
+        </div>
+        <div class="sheet-foot">
+          <span class="sheet-composer"><span data-i18n="score.composer">다온소프트</span> · <span id="sheetInst">Grand Piano</span></span>
+          <span class="sheet-seed" id="sheetSeed">#000000</span>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" id="saveBtn" class="act-btn"><span aria-hidden="true">💾</span><span data-i18n="act.save">저장</span></button>
+        <button type="button" id="shareBtn" class="act-btn"><span aria-hidden="true">🔗</span><span data-i18n="act.share">공유</span></button>
+        <button type="button" id="printBtn" class="act-btn"><span aria-hidden="true">📄</span><span data-i18n="act.print">A4 인쇄 · PDF</span></button>
+        <button type="button" id="midiBtn" class="act-btn"><span aria-hidden="true">💾</span><span data-i18n="act.midi">MIDI 다운로드</span></button>
+      </div>
+
+      <div class="keyboard-card">
+        <div class="kb-head">
+          <span class="kb-title"><span aria-hidden="true">🎹</span> <span id="kbHint">C4 – B5</span></span>
+          <span class="kb-tip" id="kbTip"></span>
+        </div>
+        <div class="keyboard" id="keyboard"></div>
+      </div>
+    </section>
+
+    <footer class="footer" data-i18n="footer">© DAONSOFT · 세상에 없는 악보 · 곡은 이 브라우저에만 저장돼요</footer>
+  </main>
+</div>
+
+<!-- 인쇄용 A4 출판 악보 -->
+<div id="printSheet" class="print-sheet" aria-hidden="true"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="./js/theory.js"></script>
+<script src="./js/lyrics.js"></script>
+<script src="./js/composer.js"></script>
+<script src="./js/render.js"></script>
+<script src="./js/audio.js"></script>
+<script src="./js/midi.js"></script>
+<script src="./js/i18n.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>icon</title>
+<style>
+  @font-face { font-family: 'Noto Music'; src: url('../assets/fonts/noto-music.woff2') format('woff2'); font-display: block; }
+  html, body { margin: 0; padding: 0; background: transparent; }
+  #icon { display: block; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+<div id="icon"></div>
+<script>
+(function () {
+  const p = new URLSearchParams(location.search);
+  const s = +p.get('size') || 512;
+  const mask = p.get('maskable') === '1';
+  const el = document.getElementById('icon');
+  el.style.width = s + 'px'; el.style.height = s + 'px';
+  const r = mask ? 0 : s * 0.215;
+  const k = mask ? 0.72 : 1; // maskable 안전 영역
+  const cx = s / 2, cy = s / 2;
+  const g = [];
+  g.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + s + '" height="' + s + '" viewBox="0 0 ' + s + ' ' + s + '">');
+  g.push('<defs>' +
+    '<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2716"/><stop offset=".45" stop-color="#1b130d"/><stop offset="1" stop-color="#0c1020"/></linearGradient>' +
+    '<radialGradient id="glow" cx=".5" cy=".34" r=".55"><stop offset="0" stop-color="#ffd88c" stop-opacity=".55"/><stop offset=".55" stop-color="#d09a3c" stop-opacity=".14"/><stop offset="1" stop-color="#d09a3c" stop-opacity="0"/></radialGradient>' +
+    '<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c8"/><stop offset=".45" stop-color="#f0c873"/><stop offset="1" stop-color="#b07e2c"/></linearGradient>' +
+    '<linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6bd6c" stop-opacity=".05"/><stop offset=".2" stop-color="#f1d18c" stop-opacity=".85"/><stop offset=".8" stop-color="#f1d18c" stop-opacity=".85"/><stop offset="1" stop-color="#e6bd6c" stop-opacity=".05"/></linearGradient>' +
+    '<filter id="sh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="' + s * 0.012 + '" stdDeviation="' + s * 0.02 + '" flood-color="#000" flood-opacity=".55"/></filter>' +
+    '<filter id="gl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="' + s * 0.018 + '" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+    '</defs>');
+  g.push('<rect x="0" y="0" width="' + s + '" height="' + s + '" rx="' + r + '" fill="url(#bg)"/>');
+  g.push('<rect x="0" y="0" width="' + s + '" height="' + s + '" rx="' + r + '" fill="url(#glow)"/>');
+  if (!mask) g.push('<rect x="' + s * 0.035 + '" y="' + s * 0.035 + '" width="' + s * 0.93 + '" height="' + s * 0.93 + '" rx="' + s * 0.185 + '" fill="none" stroke="#e6bd6c" stroke-opacity=".38" stroke-width="' + s * 0.008 + '"/>');
+  // 오선 5줄
+  for (let i = 0; i < 5; i++) {
+    const y = cy + (i - 2) * s * 0.072 * k;
+    g.push('<rect x="' + s * 0.09 + '" y="' + (y - s * 0.005) + '" width="' + s * 0.82 + '" height="' + s * 0.01 + '" rx="' + s * 0.005 + '" fill="url(#line)"/>');
+  }
+  // 높은음자리표
+  g.push('<text x="' + (cx - s * 0.105) + '" y="' + (cy + s * 0.155) + '" text-anchor="middle" font-family="Noto Music" font-size="' + (s * 0.56 * k) + '" fill="url(#gold)" filter="url(#sh)">\u{1D11E}</text>');
+  // 황금 음표 두 개
+  const nx = cx + s * 0.17, ny = cy + s * 0.06 * k;
+  g.push('<g filter="url(#gl)">' +
+    '<ellipse cx="' + nx + '" cy="' + ny + '" rx="' + s * 0.062 + '" ry="' + s * 0.045 + '" transform="rotate(-22 ' + nx + ' ' + ny + ')" fill="url(#gold)"/>' +
+    '<rect x="' + (nx + s * 0.052) + '" y="' + (ny - s * 0.27) + '" width="' + s * 0.018 + '" height="' + s * 0.275 + '" fill="url(#gold)"/>' +
+    '<path d="M' + (nx + s * 0.07) + ' ' + (ny - s * 0.27) + ' q ' + s * 0.11 + ' ' + s * 0.05 + ' ' + s * 0.1 + ' ' + s * 0.15 + '" stroke="url(#gold)" stroke-width="' + s * 0.026 + '" fill="none" stroke-linecap="round"/>' +
+    '</g>');
+  // 반짝임
+  [[0.24, 0.24, 1], [0.78, 0.28, .7], [0.3, 0.78, .65], [0.72, 0.76, .9]].forEach(function (sp) {
+    const x = s * sp[0], y = s * sp[1], rad = s * 0.016 * sp[2];
+    g.push('<path d="M' + x + ' ' + (y - rad * 2.4) + ' Q' + (x + rad * .3) + ' ' + (y - rad * .3) + ' ' + (x + rad * 2.4) + ' ' + y + ' Q' + (x + rad * .3) + ' ' + (y + rad * .3) + ' ' + x + ' ' + (y + rad * 2.4) + ' Q' + (x - rad * .3) + ' ' + (y + rad * .3) + ' ' + (x - rad * 2.4) + ' ' + y + ' Q' + (x - rad * .3) + ' ' + (y - rad * .3) + ' ' + x + ' ' + (y - rad * 2.4) + ' Z" fill="#ffe9b5" opacity="' + (0.55 + 0.35 * sp[2]) + '"/>');
+  });
+  g.push('</svg>');
+  el.innerHTML = g.join('');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "세상에 없는 악보 — Unheard Score",
+  "short_name": "세상에 없는 악보",
+  "description": "1초 자동 작곡 · 직접 음표 찍기 · 세상에 없는 가사 · 오선지 악보 스튜디오",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0908",
+  "theme_color": "#100d0b",
+  "lang": "ko",
+  "categories": ["music", "entertainment", "productivity"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
